@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Narayana Bhavan Restaurant &amp; Caters — Statue, Palayam, Thiruvananthapuram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --leaf-900:#182218;
+    --leaf-800:#212f20;
+    --leaf-700:#2c3d29;
+    --brass:#c9a227;
+    --brass-dim:#8f7627;
+    --chili:#b6431f;
+    --plate:#f4eedd;
+    --plate-dim:#a9b39c;
+    --line: rgba(244,238,221,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--leaf-900);
+    color:var(--plate);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(24,34,24,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand .emblem{
+    width:38px;height:38px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #e4c65a, var(--brass) 60%, var(--brass-dim) 100%);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; color:var(--leaf-900); font-size:15px;
+  }
+  .brand .name{font-family:'Fraunces',serif; font-size:19px; font-weight:600; letter-spacing:0.01em;}
+  .brand .name span{display:block; font-family:'Work Sans',sans-serif; font-weight:400; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--plate-dim); margin-top:2px;}
+  nav ul{list-style:none; display:flex; gap:30px; margin:0; padding:0;}
+  nav ul li a{font-size:14px; color:var(--plate-dim); transition:color .2s;}
+  nav ul li a:hover{color:var(--plate);}
+  .nav-cta{display:flex; gap:10px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 18px; border-radius:3px; font-size:13.5px; font-weight:500;
+    border:1px solid transparent; cursor:pointer; transition:all .2s;
+    white-space:nowrap;
+  }
+  .btn-solid{background:var(--brass); color:var(--leaf-900);}
+  .btn-solid:hover{background:#dab53d;}
+  .btn-outline{border-color:var(--line); color:var(--plate);}
+  .btn-outline:hover{border-color:var(--brass); color:var(--brass);}
+  @media(max-width:860px){ nav ul, .nav-cta .btn-outline{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:96px 0 70px;
+    background:
+      radial-gradient(1100px 500px at 82% -10%, rgba(201,162,39,0.14), transparent 60%),
+      linear-gradient(180deg, var(--leaf-900), var(--leaf-800));
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:var(--brass);
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--brass);}
+  .hero h1{
+    font-size:clamp(40px, 5.4vw, 68px);
+    line-height:0.98; margin:0 0 20px;
+    color:var(--plate);
+  }
+  .hero h1 em{font-style:italic; color:var(--brass); font-weight:400;}
+  .hero p.lede{
+    max-width:480px; font-size:16.5px; line-height:1.65; color:var(--plate-dim); margin:0 0 34px;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:40px;}
+  .stat-row{display:flex; gap:36px; flex-wrap:wrap;}
+  .stat{border-left:2px solid var(--brass); padding-left:14px;}
+  .stat .num{font-family:'Fraunces',serif; font-size:26px; font-weight:600; color:var(--plate);}
+  .stat .lbl{font-size:12px; color:var(--plate-dim); text-transform:uppercase; letter-spacing:0.08em; margin-top:2px;}
+
+  /* signature: the steel thali plate */
+  .thali-wrap{position:relative; display:flex; align-items:center; justify-content:center;}
+  .thali{
+    width:min(420px, 90%); aspect-ratio:1/1; border-radius:50%;
+    background:
+      radial-gradient(circle at 32% 28%, #3a4a34, #212f20 55%, #182218 100%);
+    border:1px solid var(--line);
+    position:relative;
+    box-shadow: inset 0 0 60px rgba(0,0,0,0.5), 0 30px 60px rgba(0,0,0,0.45);
+  }
+  .thali::before{
+    content:""; position:absolute; inset:14%; border-radius:50%;
+    border:1px solid rgba(244,238,221,0.14);
+  }
+  .thali::after{
+    content:""; position:absolute; inset:26%; border-radius:50%;
+    background:radial-gradient(circle at 40% 35%, #465b3f, #2c3d29 70%);
+    box-shadow:inset 0 6px 18px rgba(0,0,0,0.45);
+  }
+  .katori{
+    position:absolute; width:74px; height:74px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #d9c168, var(--brass) 60%, var(--brass-dim) 100%);
+    display:flex; align-items:center; justify-content:center;
+    font-size:10.5px; text-align:center; color:var(--leaf-900); font-weight:600; line-height:1.15;
+    box-shadow:0 10px 22px rgba(0,0,0,0.4);
+    padding:6px;
+  }
+  .k1{ top:-4%; left:8%; }
+  .k2{ top:-8%; right:16%; width:60px; height:60px; font-size:9.5px;}
+  .k3{ bottom:2%; left:-2%; }
+  .k4{ bottom:-6%; right:6%; width:66px; height:66px; font-size:9.5px;}
+  .k5{ top:38%; right:-8%; width:54px; height:54px; font-size:9px;}
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .thali-wrap{order:-1;}
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:86px 0;}
+  .section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:44px; flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(30px,3.4vw,42px); margin:0; color:var(--plate);}
+  .section-head .tag{font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--brass); margin-bottom:10px; display:block;}
+  .section-sub{color:var(--plate-dim); max-width:440px; font-size:14.5px; line-height:1.6;}
+
+  /* ---------- MENU ---------- */
+  .menu-section{background:var(--leaf-800); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .dish-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .dish{
+    background:var(--leaf-800); padding:34px 30px; position:relative;
+    transition:background .25s;
+  }
+  .dish:hover{background:#26351f;}
+  .dish .dish-index{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--brass); margin-bottom:18px; display:block;}
+  .dish h3{font-size:21px; margin:0 0 10px; color:var(--plate);}
+  .dish p{font-size:13.5px; color:var(--plate-dim); line-height:1.55; margin:0 0 16px;}
+  .dish .price{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--brass);}
+  .dish .badge{
+    position:absolute; top:30px; right:30px; font-size:10px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--chili); border:1px solid rgba(182,67,31,0.5);
+    padding:3px 8px; border-radius:2px;
+  }
+  @media(max-width:760px){ .dish-grid{grid-template-columns:1fr;} }
+
+  /* ---------- REVIEWS ---------- */
+  .rating-banner{
+    display:flex; align-items:center; gap:26px; margin-bottom:50px; flex-wrap:wrap;
+    padding:26px 30px; border:1px solid var(--line); border-radius:4px; background:var(--leaf-800);
+  }
+  .rating-big{font-family:'Fraunces',serif; font-size:52px; font-weight:700; color:var(--brass); line-height:1;}
+  .stars{color:var(--brass); font-size:18px; letter-spacing:2px;}
+  .rating-banner .rmeta{font-size:13px; color:var(--plate-dim);}
+  .bars{display:flex; flex-direction:column; gap:5px; flex:1; min-width:200px;}
+  .bar-row{display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--plate-dim);}
+  .bar-track{flex:1; height:6px; background:var(--leaf-700); border-radius:3px; overflow:hidden;}
+  .bar-fill{height:100%; background:var(--brass);}
+
+  .review-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .review-card{
+    border:1px solid var(--line); border-radius:4px; padding:28px; background:var(--leaf-800);
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .review-card .quote{font-size:14.5px; line-height:1.65; color:var(--plate); font-style:italic;}
+  .review-card .who{display:flex; justify-content:space-between; align-items:center; margin-top:auto; font-size:12px; color:var(--plate-dim); border-top:1px solid var(--line); padding-top:14px;}
+  .review-card .who .stars{font-size:12px; letter-spacing:1px;}
+  @media(max-width:900px){ .review-grid{grid-template-columns:1fr;} }
+
+  .tag-cloud{display:flex; gap:10px; flex-wrap:wrap; margin:36px 0 0;}
+  .tag-pill{
+    font-size:12px; padding:7px 14px; border:1px solid var(--line); border-radius:20px; color:var(--plate-dim);
+  }
+  .tag-pill b{color:var(--brass); font-weight:600; margin-right:6px;}
+
+  /* ---------- VISIT / INFO ---------- */
+  .info-section{background:var(--leaf-800); border-top:1px solid var(--line);}
+  .info-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:0; border:1px solid var(--line); border-radius:4px; overflow:hidden;}
+  .info-col{padding:44px;}
+  .info-col.left{border-right:1px solid var(--line);}
+  .info-row{display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line);}
+  .info-row:last-child{border-bottom:none;}
+  .info-row .ic{width:20px; color:var(--brass); font-family:'JetBrains Mono',monospace; font-size:13px; flex-shrink:0; padding-top:2px;}
+  .info-row .lbl{font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--plate-dim); margin-bottom:4px;}
+  .info-row .val{font-size:14.5px; color:var(--plate);}
+  .status-open{color:#8fbf6f; font-weight:600;}
+
+  .busy-title{font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--plate-dim); margin-bottom:20px;}
+  .busy-chart{display:flex; align-items:flex-end; gap:6px; height:120px; margin-bottom:12px;}
+  .busy-bar{flex:1; background:var(--leaf-700); border-radius:2px 2px 0 0; position:relative;}
+  .busy-bar.now{background:var(--brass);}
+  .busy-labels{display:flex; justify-content:space-between; font-size:10px; color:var(--plate-dim); font-family:'JetBrains Mono',monospace;}
+  .live-tag{display:inline-flex; align-items:center; gap:6px; font-size:11px; color:#8fbf6f; margin-bottom:6px;}
+  .live-dot{width:6px; height:6px; border-radius:50%; background:#8fbf6f; box-shadow:0 0 0 3px rgba(143,191,111,0.25);}
+
+  .service-pills{display:flex; gap:10px; flex-wrap:wrap; margin-top:24px;}
+  .service-pill{font-size:12.5px; padding:8px 14px; border:1px solid var(--line); border-radius:3px; color:var(--plate-dim);}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:50px 0 34px; border-top:1px solid var(--line);}
+  .footer-grid{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:30px;}
+  .footer-grid .fbrand{font-family:'Fraunces',serif; font-size:20px; color:var(--plate);}
+  .footer-grid .faddr{font-size:13px; color:var(--plate-dim); margin-top:8px; max-width:280px; line-height:1.6;}
+  .footer-links{display:flex; gap:40px; flex-wrap:wrap;}
+  .footer-links .col h4{font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--brass); margin:0 0 12px;}
+  .footer-links .col a{display:block; font-size:13.5px; color:var(--plate-dim); margin-bottom:8px;}
+  .footer-links .col a:hover{color:var(--plate);}
+  .fine{margin-top:40px; padding-top:20px; border-top:1px solid var(--line); font-size:12px; color:var(--plate-dim); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+  @media(max-width:760px){
+    .info-grid{grid-template-columns:1fr;}
+    .info-col.left{border-right:none; border-bottom:1px solid var(--line);}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">
+      <div class="emblem">NB</div>
+      <div class="name">Narayana Bhavan<span>Restaurant &amp; Caters</span></div>
+    </div>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-outline" href="#visit">Directions</a>
+      <a class="btn btn-solid" href="tel:09447248923">Reserve a table</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Statue &middot; Palayam &middot; Thiruvananthapuram</span>
+      <h1>Kerala meals,<br>served the <em>homely</em> way.</h1>
+      <p class="lede">A neighbourhood fixture near General Hospital Road since long before "Statue" needed a pin on the map. Fiery fish curry, chicken perattu, and a pothichoru worth queuing for &mdash; at prices that still fit a coin purse.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-solid" href="#menu">See the menu</a>
+        <a class="btn btn-outline" href="https://swiggy.com" target="_blank" rel="noopener">Order online</a>
+        <a class="btn btn-outline" href="tel:09447248923">Call 094472 48923</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="num">3.6</div><div class="lbl">out of 5, 1,189 reviews</div></div>
+        <div class="stat"><div class="num">₹1&ndash;200</div><div class="lbl">per person</div></div>
+        <div class="stat"><div class="num">Dine-in</div><div class="lbl">takeaway &middot; delivery</div></div>
+      </div>
+    </div>
+    <div class="thali-wrap">
+      <div class="thali">
+        <div class="katori k1">Fish<br>Fry</div>
+        <div class="katori k2">Chicken<br>Perattu</div>
+        <div class="katori k3">Puttu</div>
+        <div class="katori k4">Pothi-<br>choru</div>
+        <div class="katori k5">Kottu<br>Idiyappam</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section menu-section" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag">Menu &amp; highlights</span>
+        <h2>What the regulars order</h2>
+      </div>
+      <p class="section-sub">A working list, not a catalogue &mdash; these are the dishes that keep coming up in reviews, plate after plate.</p>
+    </div>
+    <div class="dish-grid">
+      <div class="dish">
+        <span class="badge">Most ordered</span>
+        <span class="dish-index">01</span>
+        <h3>Chicken Perattu</h3>
+        <p>Dry-roasted chicken tossed in a thick masala &mdash; the combo meal regulars call affordable and reliably good.</p>
+        <span class="price">Combo meal</span>
+      </div>
+      <div class="dish">
+        <span class="dish-index">02</span>
+        <h3>Fish Fry</h3>
+        <p>Crisp on the edge, spiced through the middle. Ordered alongside the meat thali on most tables.</p>
+        <span class="price">A la carte</span>
+      </div>
+      <div class="dish">
+        <span class="badge">Local favourite</span>
+        <span class="dish-index">03</span>
+        <h3>Pothichoru</h3>
+        <p>Banana-leaf-wrapped rice meal, called out repeatedly as the dish worth returning for.</p>
+        <span class="price">Meal</span>
+      </div>
+      <div class="dish">
+        <span class="dish-index">04</span>
+        <h3>Chicken Biryani</h3>
+        <p>Rich, aromatic masala with two generous pieces of chicken &mdash; filling enough on its own.</p>
+        <span class="price">Biryani</span>
+      </div>
+      <div class="dish">
+        <span class="dish-index">05</span>
+        <h3>Puttu</h3>
+        <p>Steamed rice cake, the standard breakfast order &mdash; best had with choorum pulisseri, if it's on that day.</p>
+        <span class="price">Breakfast</span>
+      </div>
+      <div class="dish">
+        <span class="dish-index">06</span>
+        <h3>Kottu Idiyappam</h3>
+        <p>String hoppers, broken and tossed &mdash; a lighter counterpart to the meat-heavy plates.</p>
+        <span class="price">Breakfast</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag">Reviews</span>
+        <h2>What 1,189 diners are saying</h2>
+      </div>
+      <p class="section-sub">Mixed, honest, and mostly about the food &mdash; the way real neighbourhood reviews usually read.</p>
+    </div>
+
+    <div class="rating-banner">
+      <div class="rating-big">3.6</div>
+      <div>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+        <div class="rmeta">1,189 Google reviews</div>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><span>5</span><div class="bar-track"><div class="bar-fill" style="width:46%"></div></div></div>
+        <div class="bar-row"><span>4</span><div class="bar-track"><div class="bar-fill" style="width:24%"></div></div></div>
+        <div class="bar-row"><span>3</span><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div></div>
+        <div class="bar-row"><span>2</span><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div></div>
+        <div class="bar-row"><span>1</span><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="quote">"The chicken biryani stood out with its rich, aromatic masala, served with two generous pieces of chicken &mdash; flavorful and filling. The regular meals held up just as well."</div>
+        <div class="who"><span>Neha Meraki &middot; Local Guide</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+      </div>
+      <div class="review-card">
+        <div class="quote">"Food was good. Service was a little mediocre &mdash; orders taken from memory rather than written down, so double-check what lands on the table."</div>
+        <div class="who"><span>Vipin B.S. &middot; Local Guide</span><span class="stars">&#9733;&#9733;&#9733;&#9734;&#9734;</span></div>
+      </div>
+      <div class="review-card">
+        <div class="quote">"Everything ordered has been genuinely delicious. The fish curry varieties are top notch, pothichoru is a decent, honest plate, and the chicken perattu combo is affordable and satisfying."</div>
+        <div class="who"><span>Aiswarya A</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+      </div>
+    </div>
+
+    <div class="tag-cloud">
+      <span class="tag-pill"><b>11</b>pothichoru</span>
+      <span class="tag-pill"><b>10</b>puttu</span>
+      <span class="tag-pill"><b>5</b>chicken perattu</span>
+      <span class="tag-pill"><b>4</b>kottu idiyappam</span>
+      <span class="tag-pill">+6 more mentioned</span>
+    </div>
+  </div>
+</section>
+
+<section class="section info-section" id="visit">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag">Visit</span>
+        <h2>Find the table</h2>
+      </div>
+      <p class="section-sub">Right off the Statue junction, a short walk from General Hospital.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-col left">
+        <div class="info-row">
+          <div class="ic">&#128205;</div>
+          <div><div class="lbl">Address</div><div class="val">TC 26, 1822, General Hospital Road, Statue, Palayam, Thiruvananthapuram, Kerala 695001</div></div>
+        </div>
+        <div class="info-row">
+          <div class="ic">&#128337;</div>
+          <div><div class="lbl">Hours</div><div class="val"><span class="status-open">Open now</span> &middot; closes 9 pm</div></div>
+        </div>
+        <div class="info-row">
+          <div class="ic">&#9742;</div>
+          <div><div class="lbl">Phone</div><div class="val"><a href="tel:09447248923">094472 48923</a></div></div>
+        </div>
+        <div class="info-row">
+          <div class="ic">&#8377;</div>
+          <div><div class="lbl">Typical spend</div><div class="val">₹1&ndash;200 per person &middot; reported by 145 people</div></div>
+        </div>
+        <div class="info-row">
+          <div class="ic">&#128506;</div>
+          <div><div class="lbl">Plus code</div><div class="val">FWXW+7W Thiruvananthapuram, Kerala</div></div>
+        </div>
+        <div class="service-pills">
+          <span class="service-pill">Dine-in</span>
+          <span class="service-pill">Takeaway</span>
+          <span class="service-pill">Delivery</span>
+          <span class="service-pill">Order via Swiggy</span>
+        </div>
+      </div>
+      <div class="info-col">
+        <div class="live-tag"><span class="live-dot"></span> Live &middot; Mondays</div>
+        <div class="busy-title">Popular times today</div>
+        <div class="busy-chart">
+          <div class="busy-bar" style="height:14%"></div>
+          <div class="busy-bar" style="height:22%"></div>
+          <div class="busy-bar" style="height:38%"></div>
+          <div class="busy-bar" style="height:64%"></div>
+          <div class="busy-bar" style="height:80%"></div>
+          <div class="busy-bar now" style="height:58%"></div>
+          <div class="busy-bar" style="height:70%"></div>
+          <div class="busy-bar" style="height:90%"></div>
+          <div class="busy-bar" style="height:66%"></div>
+          <div class="busy-bar" style="height:30%"></div>
+          <div class="busy-bar" style="height:16%"></div>
+        </div>
+        <div class="busy-labels"><span>6a</span><span>9a</span><span>12p</span><span>3p</span><span>6p</span><span>9p</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap" style="max-width:760px;">
+    <span class="tag">About</span>
+    <h2 style="margin-bottom:18px;">A Statue-junction institution</h2>
+    <p style="color:var(--plate-dim); font-size:15.5px; line-height:1.75;">Narayana Bhavan Restaurant &amp; Caters has been feeding Thiruvananthapuram off General Hospital Road for years &mdash; the kind of place where the fish, chicken, and beef all show up on one meal plate, and where a customer can walk in for a ₹1&ndash;200 lunch or book the caterers for something bigger. Sadya-style meals, a steady breakfast rush for puttu, and a menu that hasn't chased trends: that's the whole pitch, and 1,189 reviews later, it still mostly works.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="fbrand">Narayana Bhavan</div>
+        <div class="faddr">TC 26, 1822, General Hospital Rd, Statue, Palayam, Thiruvananthapuram, Kerala 695001</div>
+      </div>
+      <div class="footer-links">
+        <div class="col">
+          <h4>Explore</h4>
+          <a href="#menu">Menu</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#about">About</a>
+        </div>
+        <div class="col">
+          <h4>Order &amp; Visit</h4>
+          <a href="tel:09447248923">Call to reserve</a>
+          <a href="https://swiggy.com" target="_blank" rel="noopener">Order on Swiggy</a>
+          <a href="#visit">Get directions</a>
+        </div>
+      </div>
+    </div>
+    <div class="fine">
+      <span>&copy; Narayana Bhavan Restaurant &amp; Caters</span>
+      <span>3.6 &#9733; &middot; 1,189 reviews &middot; South Indian</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
